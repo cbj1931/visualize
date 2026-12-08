@@ -549,11 +549,11 @@
         el.dataset.counted = '1';
         var target = parseFloat(el.dataset.count), prefix = el.dataset.prefix || '', suffix = el.dataset.suffix || '';
         var start = performance.now(), duration = 1200;
-        (function tick(now) {
-          var p = Math.min((now - start) / duration, 1), eased = 1 - Math.pow(1 - p, 3);
+        (function tick() {
+          var p = Math.max(0, Math.min((performance.now() - start) / duration, 1)), eased = 1 - Math.pow(1 - p, 3);
           el.textContent = prefix + Math.round(target * eased).toLocaleString() + suffix;
           if (p < 1) requestAnimationFrame(tick);
-        })(start);
+        })();
       });
     }
     var counterEl = document.querySelector('[data-count]');

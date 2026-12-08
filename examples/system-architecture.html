@@ -404,7 +404,7 @@
         if (el.dataset.counted) return; el.dataset.counted = '1';
         var target = parseFloat(el.dataset.count), prefix = el.dataset.prefix || '', suffix = el.dataset.suffix || '';
         var start = performance.now(), dur = 1000;
-        (function tick(now) { var p = Math.min((now - start) / dur, 1), e = 1 - Math.pow(1 - p, 3), cur = target * e; el.textContent = prefix + (target % 1 !== 0 ? cur.toFixed(2) : Math.round(cur)).toLocaleString() + suffix; if (p < 1) requestAnimationFrame(tick); })(start);
+        (function tick() { var p = Math.max(0, Math.min((performance.now() - start) / dur, 1)), e = 1 - Math.pow(1 - p, 3), cur = target * e; el.textContent = prefix + (target % 1 !== 0 ? cur.toFixed(2) : Math.round(cur)).toLocaleString() + suffix; if (p < 1) requestAnimationFrame(tick); })();
       });
     }
     setTimeout(animateCounters, 300);

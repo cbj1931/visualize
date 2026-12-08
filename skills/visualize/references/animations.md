@@ -111,8 +111,8 @@ function animateCounters() {
     const suffix = el.dataset.suffix || '';
     const duration = 1200;
     const start = performance.now();
-    function tick(now) {
-      const progress = Math.min((now - start) / duration, 1);
+    function tick() {
+      const progress = Math.max(0, Math.min((performance.now() - start) / duration, 1));
       const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
       el.textContent = prefix + Math.round(target * eased).toLocaleString() + suffix;
       if (progress < 1) requestAnimationFrame(tick);

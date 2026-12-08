@@ -22,10 +22,19 @@ Turn any idea, data, or content into a stunning single-file HTML visualization.
 
 ## After Creating a File
 
-**Always do BOTH of these after writing the HTML file:**
+**The file you write is a draft. Do these in order:**
 
-1. **Auto-open in browser:** Run `open <filename>.html` (macOS) or `xdg-open <filename>.html` (Linux) so the user sees it immediately
-2. **Return the file path as a clickable URL:** Include `file://<absolute-path>` in your response so the user can click to open it
+1. **Embed and verify (MANDATORY, before anything opens the file):**
+   `python <this skill's base directory>/scripts/embed.py <file>.html --verify`
+   This replaces every library and font URL with a copy verified against the npm registry (or Google
+   Fonts), adds a Content-Security-Policy that blocks all network access, and renders the page offline.
+   - Any `NOT OFFLINE:` line or exit code 2 → remove or replace that dependency and run again.
+   - Any console error or "page looks blank" warning → fix the page and run again.
+   - Never open, preview or hand over a draft that still has remote URLs: the user's data would run
+     next to code fetched from a CDN.
+   Details: [references/offline.md](references/offline.md).
+2. **Auto-open in browser:** `start <filename>.html` (Windows), `open` (macOS) or `xdg-open` (Linux)
+3. **Return the file path as a clickable URL:** Include `file://<absolute-path>` in your response so the user can click to open it
 
 Example response after creation:
 ```
@@ -40,7 +49,7 @@ Created your visualization! Opening in browser now...
 **EVERY file MUST start from the skeleton template in [references/skeleton.md](references/skeleton.md) — copy the ENTIRE template, then add your content.**
 
 1. **CSS Custom Properties:** Exact names required: `--bg, --surface, --surface-hover, --border, --text, --text-secondary, --accent, --accent-secondary, --positive, --negative, --warning` — NO other names (not --bg-primary, not --text-primary). **CRITICAL:** These exact property names are required for evaluation system compatibility.
-2. **Utility Menu System (MANDATORY):** Complete `.viz-menu` element with `.viz-menu-toggle` button, `.viz-menu-dropdown` container, download PNG button (`onclick="downloadImage()"`), print button (`onclick="window.print()"`), and html-to-image CDN script (`<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>`). **EVALUATION CRITICAL:** Menu system is automatically checked and WILL CAUSE FAILURES if missing.
+2. **Utility Menu System (MANDATORY):** Complete `.viz-menu` element with `.viz-menu-toggle` button, `.viz-menu-dropdown` container, download PNG button (`onclick="downloadImage()"`), print button (`onclick="window.print()"`), and html-to-image script tag (`<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>`, embedded by embed.py). **EVALUATION CRITICAL:** Menu system is automatically checked and WILL CAUSE FAILURES if missing.
 3. **Theme Classes (EVALUATION CRITICAL):** Must explicitly define BOTH `.theme-light` and `.theme-dark` classes in stylesheet with complete custom property definitions. **EXAMPLE REQUIRED:**
 ```css
 :root { /* base properties */ }
@@ -136,7 +145,7 @@ This provides true component-level responsiveness beyond viewport media queries.
 
 ## Core Principles
 
-1. **Single-file HTML** — one `.html` file with inline CSS/JS. Opens in any browser, works offline, emails easily.
+1. **Single-file HTML, no network** — one `.html` file with everything inline (fonts and libraries embedded by `scripts/embed.py`). Opens in any browser, works offline, sends nothing anywhere, emails easily.
 2. **Light theme optimized** — modern designs prioritize light mode quality. Dark theme available via toggle.
 3. **Beautiful by default** — the first output should look professional with zero iteration.
 4. **Content-first** — the visualization serves the message. Never sacrifice clarity for aesthetics.
@@ -157,12 +166,13 @@ Users invoke this **mid-conversation** with Claude Code. Use the full conversati
 - Filename: descriptive kebab-case, e.g., `q4-revenue-dashboard.html`, `team-roadmap-deck.html`
 - Start with skeleton.md template, add your content to the `<!-- YOUR CONTENT HERE -->` section
 - All custom styles in `<style>` after the skeleton's base styles
-- **CDN libraries are encouraged** — use the best tool for the job:
-  - **Tailwind CSS** — `https://cdn.tailwindcss.com` (utility-first styling, use freely)
-  - **Chart.js** — `https://cdn.jsdelivr.net/npm/chart.js` (bar, line, pie, radar, doughnut)
+- **Libraries** — use the best tool for the job. Reference them with jsDelivr npm URLs; the URLs are only
+  identifiers, `scripts/embed.py` swaps them for registry-verified copies (versions in `scripts/lock.json`):
+  - **Chart.js** — `https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js` (bar, line, pie, radar, doughnut)
   - **D3.js** — `https://cdn.jsdelivr.net/npm/d3@7` (complex/custom data viz, force graphs)
   - **Mermaid** — `https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js` (flowcharts, sequence diagrams)
-  - **Three.js** — 3D when appropriate
+  - **Three.js** — 3D when appropriate, through an importmap (see references/libraries.md)
+  - **No Tailwind Play CDN** (`cdn.tailwindcss.com` cannot be verified and is refused) — write plain CSS
   - **Reveal.js** — full-featured slide engine when needed. **CRITICAL:** Must set `html, body { height: 100%; overflow: hidden; }` and give the `.reveal` container `height: 100%`. Config MUST use numeric dimensions: `Reveal.initialize({ width: 1280, height: 720, center: true, controls: false })` — NEVER use string percentages like `'100%'` which cause zero-height viewport and blank slides. **MANDATORY: Disable Reveal.js default controls** (`controls: false`) — the default `<` `>` arrow overlays are ugly. Instead, add a custom minimal bottom nav bar:
 ```html
 <nav class="slide-nav" aria-label="Slide navigation">
@@ -181,7 +191,7 @@ Users invoke this **mid-conversation** with Claude Code. Use the full conversati
 .slide-nav button:hover { opacity: 0.7; }
 .slide-counter { font-size: 12px; color: var(--text-secondary); font-weight: 400; min-width: 40px; text-align: center; opacity: 0.35; }
 ```
-  - **Leaflet** — maps and geospatial data (`https://unpkg.com/leaflet@1.9/dist/leaflet.js` + CSS). **Required for geographic data** — never hand-draw SVG continent shapes. Use OpenStreetMap tiles or a minimal tile provider.
+  - **Leaflet** — maps and geospatial data (`https://unpkg.com/leaflet@1.9/dist/leaflet.js` + CSS). **Required for geographic data** — never hand-draw SVG continent shapes. **No tile layers** — tile URLs reveal the area being viewed and cannot be embedded. Draw regions from embedded GeoJSON (Leaflet without a tile layer, or SVG); ask the user before adding a basemap.
 - SVG for icons and simple graphics — never use external image URLs unless user provides them
 - Prefer CSS animations over JS when possible
 
@@ -879,5 +889,6 @@ document.addEventListener('click', function(e) {
    - [ ] Hero/title text visible on both themes?
    - [ ] Minimum sizing rules followed (cards 280px+, text 16px+)?
    - [ ] Zero console errors on load?
+6. **Embed and verify** — `scripts/embed.py <file> --verify` exits 0 (see "After Creating a File")
 
 The quality bar: **"good, period"** — not "good for AI-generated."

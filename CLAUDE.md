@@ -11,6 +11,9 @@ visualize/
 ├── skills/
 │   └── visualize/
 │       ├── SKILL.md           # Main skill file (loaded by Claude Code)
+│       ├── scripts/
+│       │   ├── embed.py       # Offline embedding + verification of generated HTML
+│       │   └── lock.json      # sha256 of every verified library file
 │       └── references/        # Detailed specs (progressive disclosure Level 3)
 │           ├── design-system.md
 │           ├── skeleton.md
@@ -19,6 +22,7 @@ visualize/
 │           ├── menu.md
 │           ├── css-techniques.md
 │           ├── animations.md
+│           ├── offline.md
 │           └── eval.md
 ├── examples/                  # 15 example HTML files
 ├── eval/                      # Eval infrastructure
@@ -47,11 +51,11 @@ visualize/
 
 ```bash
 # Via Claude Code plugin system
-/plugin marketplace add careerhackeralex/visualize
-/plugin install visualize@careerhackeralex
+/plugin marketplace add cbj1931/visualize
+/plugin install visualize@cbj1931
 
 # Or clone directly
-git clone https://github.com/careerhackeralex/visualize.git
+git clone https://github.com/cbj1931/visualize.git
 ```
 
 ## Key Decisions
@@ -60,8 +64,10 @@ git clone https://github.com/careerhackeralex/visualize.git
 - **Dark theme default** — class-based theming (NO @media prefers-color-scheme)
 - **CSS-first animations** — no Motion.js, pure @keyframes + vanilla JS
 - **`var` for all top-level JS** — prevents TDZ errors (root cause of many past bugs)
-- **CDN libraries encouraged** — Chart.js, D3, Tailwind, Mermaid, Reveal.js, html-to-image
-- **Inter font** via Google Fonts + Noto Sans for CJK/Arabic
+- **No network at runtime** — drafts reference libraries by jsDelivr npm URL; `scripts/embed.py` embeds
+  registry-verified copies and adds a CSP. Never ship or open a draft with remote URLs. No Tailwind Play
+  CDN, no map tiles.
+- **Inter font** via Google Fonts + Noto Sans for CJK/Arabic (embedded by embed.py)
 - **Visual restraint** — no floating orbs, gradient text, scale transforms, glow effects
 
 ## Working on This Repo
@@ -89,6 +95,10 @@ When running eval:
 
 ## Common Pitfalls
 
+- Counters: read `performance.now()` inside the tick and clamp progress to 0..1 (rAF timestamps can
+  precede the start time and show negative numbers)
+- Slides: never `classList.add('')` — it throws and leaves the deck blank
+- New library: run `scripts/embed.py page.html --verify --update-lock` and commit the lock.json change
 - Chart.js: must add `Chart.defaults.animation = false` before creating charts
 - Theme toggle: charts must be destroyed and recreated (colors read at render time)
 - `let`/`const` at top level → TDZ errors. Always use `var`.

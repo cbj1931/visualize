@@ -4,6 +4,12 @@
 
 A [Claude Code](https://code.claude.com) plugin that creates stunning, self-contained HTML visualizations from natural language. Slide decks, dashboards, infographics, flowcharts, timelines, and more — all as single HTML files you can open anywhere.
 
+> **This fork** ([cbj1931/visualize](https://github.com/cbj1931/visualize)) of
+> [careerhackeralex/visualize](https://github.com/careerhackeralex/visualize) delivers every file
+> **offline and network-free**: fonts and libraries are embedded and verified against the npm registry,
+> and a Content-Security-Policy blocks all requests. It also fixes counter, slide and chart bugs in the
+> skeleton and examples. See [Offline & integrity](#offline--integrity).
+
 > HTML is not a "website." It's a visualization tool. Code is cheap. Everyone should feel empowered to visualize anything.
 
 ## What It Does
@@ -45,9 +51,9 @@ You: "Make an infographic about remote work trends"
 | **Customization** | Template-limited | Manual | **Infinite** |
 | **Interactivity** | Limited | None | **Full HTML/CSS/JS** |
 | **AI-native** | Bolted-on | Copilot add-on | **Core workflow** |
-| **Offline** | No | Yes | **Yes** |
+| **Offline** | No | Yes | **Yes — no network requests at all** |
 | **Version control** | No | Barely | **Yes (it's text)** |
-| **File size** | N/A | 10MB+ | **~20KB** |
+| **File size** | N/A | 10MB+ | **~0.1–4 MB (libraries embedded)** |
 
 ## Features
 
@@ -59,10 +65,10 @@ Every visualization includes:
 - 📱 **Responsive** — works on desktop, tablet, and mobile
 - ⌨️ **Keyboard navigation** — arrow keys for slide decks
 - 🎨 **Beautiful defaults** — professional typography, HSL color system, 8px spacing grid
-- 📦 **Single file** — everything inline, zero dependencies beyond optional CDN libraries
+- 📦 **Single file** — everything inline, fonts and libraries included; nothing is fetched when it opens
 - ♿ **Accessible** — semantic HTML, WCAG AA contrast
 
-### CDN Libraries (optional, used when beneficial)
+### Libraries (used when beneficial, embedded in the file)
 
 - [Chart.js](https://www.chartjs.org/) — beautiful charts with zero config
 - [D3.js](https://d3js.org/) — complex custom data visualizations
@@ -71,28 +77,46 @@ Every visualization includes:
 - [Leaflet](https://leafletjs.com/) — interactive maps
 - [Reveal.js](https://revealjs.com/) — full-featured slide engine
 
+## Offline & integrity
+
+After writing a draft, the skill runs `skills/visualize/scripts/embed.py <file> --verify`:
+
+- npm code is taken from the registry tarball and checked against its sha512 integrity — never from a CDN
+- version ranges resolve to `scripts/lock.json` or to a release at least 7 days old
+- `lock.json` pins sha256 for every tested file; cached files are re-hashed on each use
+- unverifiable sources (Tailwind Play CDN, tile servers, image hosts) are refused
+- Google Fonts are embedded per unicode-range
+- a CSP meta tag blocks all network access; the page is rendered offline to check for errors or a blank screen
+
+Requires Python 3 (standard library only) and Edge or Chrome for `--verify`.
+Details: [skills/visualize/references/offline.md](skills/visualize/references/offline.md).
+
 ## Installation
 
 ### Claude Code Plugin (recommended)
 
 ```bash
 # Step 1: Add the marketplace (one-time)
-claude plugin marketplace add careerhackeralex/visualize
+claude plugin marketplace add cbj1931/visualize
 
 # Step 2: Install the plugin
-claude plugin install visualize@careerhackeralex
+claude plugin install visualize@cbj1931
 ```
 
 To update later:
 ```bash
-claude plugin update visualize@careerhackeralex
+claude plugin marketplace update cbj1931
+claude plugin update visualize@cbj1931
 ```
+
+If the upstream plugin (`visualize@careerhackeralex`) is installed, uninstall it first so only one
+`visualize` skill is active.
 
 ### Manual Installation
 
 ```bash
 # Clone the repo
-git clone https://github.com/careerhackeralex/visualize.git
+git clone https://github.com/cbj1931/visualize.git
 
 # Claude Code auto-discovers plugins with .claude-plugin/plugin.json
 # Just open Claude Code in the cloned directory, or add it as a plugin dir:
@@ -126,7 +150,8 @@ visualize/
 ├── skills/
 │   └── visualize/
 │       ├── SKILL.md            # Core skill instructions
-│       └── references/         # Design system, skeleton, patterns
+│       ├── scripts/            # embed.py (offline embedding + verify), lock.json
+│       └── references/         # Design system, skeleton, patterns, offline.md
 ├── examples/                   # 15 sample HTML outputs
 ├── eval/                       # Quality assurance & eval loop
 ├── research/                   # Design research notes
@@ -140,7 +165,8 @@ visualize/
 1. You describe what you want to visualize
 2. Claude Code reads the skill instructions (design system, patterns, best practices)
 3. It generates a single `.html` file with inline CSS/JS
-4. Open in any browser — done
+4. `embed.py` embeds fonts and libraries, locks down the network and checks the page renders offline
+5. Open in any browser — done
 
 The skill encodes professional design knowledge (typography scales, color theory, spacing rhythm, animation best practices) so every output looks polished without manual design work.
 
@@ -172,6 +198,7 @@ MIT — use it however you want.
 
 ## Credits
 
-Built by [Career Hacker Alex](https://youtube.com/@CareerHackerAlex) (커리어해커 알렉스)
+Built by [Career Hacker Alex](https://youtube.com/@CareerHackerAlex) (커리어해커 알렉스).
+Offline delivery and bug fixes in this fork by [cbj1931](https://github.com/cbj1931).
 
 기술로 선한영향력을 만들고 싶습니다 — Create positive impact through technology.

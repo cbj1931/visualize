@@ -1,6 +1,9 @@
-# CDN Library Reference
+# Library Reference
 
-Preferred CDN libraries and when to use them. Always use jsDelivr for consistent, fast loading.
+Preferred libraries and when to use them. Reference them with jsDelivr npm URLs
+(`https://cdn.jsdelivr.net/npm/<pkg>@<version>/<file>`): `scripts/embed.py` replaces each tag with a copy
+taken from the npm registry and checked against its integrity hash, so the delivered file never loads
+anything from a CDN. See [offline.md](offline.md).
 
 ## Table of Contents
 - [Motion](#motion) ⭐ (animations — included in skeleton)
@@ -140,8 +143,19 @@ svg.selectAll('rect').data(data).join('rect')
 
 **Best for:** 3D visualizations, immersive data displays, architectural/spatial representations.
 
+Three.js ships as ES modules. Use an importmap (embed.py turns each entry into an embedded module):
 ```html
-<script src="https://cdn.jsdelivr.net/npm/three@0.170/build/three.module.min.js" type="module"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+// build the scene here
+</script>
 ```
 
 ### When to Use
@@ -224,14 +238,18 @@ graph TD
 - Travel/route visualization
 - Any data with lat/lng coordinates
 
-### Pattern
+### Pattern (no tile layer)
+Tile servers learn which area and zoom the reader looks at, and tiles cannot be embedded. Draw the regions
+you need from GeoJSON embedded in the page:
 ```html
-<div id="map" style="height: 500px; border-radius: 12px;"></div>
+<div id="map" style="height: 500px; border-radius: 12px; background: var(--surface);"></div>
 <script>
-const map = L.map('map').setView([37.5, -122.3], 10);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '© OpenStreetMap'
-}).addTo(map);
-L.marker([37.5, -122.3]).addTo(map).bindPopup('Location');
+var REGIONS = { "type": "FeatureCollection", "features": [ /* embedded boundaries */ ] };
+var map = L.map('map');
+var layer = L.geoJSON(REGIONS, { style: function (f) { return { fillColor: '#3b82f6', fillOpacity: 0.6, color: '#fff', weight: 1 }; } }).addTo(map);
+map.fitBounds(layer.getBounds());
+L.circleMarker([37.5665, 126.978], { radius: 7 }).addTo(map).bindTooltip('Seoul');
 </script>
 ```
+Only add `L.tileLayer(...)` when the user asks for a street-level basemap; embed.py will then report it as
+`NOT OFFLINE`.

@@ -1,19 +1,18 @@
 {
-  "name": "careerhackeralex",
+  "name": "cbj1931",
   "owner": {
-    "name": "Career Hacker Alex",
-    "email": "careerhackeralex@gmail.com"
+    "name": "cbj1931"
   },
   "metadata": {
-    "description": "Visualization skills for Claude Code",
-    "version": "0.4.0"
+    "description": "Visualization skills for Claude Code (offline-first fork of careerhackeralex/visualize)",
+    "version": "0.4.1"
   },
   "plugins": [
     {
       "name": "visualize",
       "source": "./",
       "description": "Create beautiful, self-contained HTML visualizations from any content or idea. Slide decks, dashboards, infographics, flowcharts, timelines, and more.",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "author": {
         "name": "Career Hacker Alex"
       },

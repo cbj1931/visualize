@@ -3,6 +3,23 @@
 All notable changes to the Visualize plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## v0.4.1 — Offline delivery (fork: cbj1931/visualize)
+
+### Added
+- `skills/visualize/scripts/embed.py`: embeds fonts and libraries, verifies npm code against the registry's
+  sha512 integrity, enforces a 7-day minimum release age, pins files in `lock.json`, adds a CSP that blocks
+  all network access, and renders the result offline (`--verify`) to catch console errors and blank pages
+- `references/offline.md`
+
+### Changed
+- Delivered files make no network requests; drafts are embedded and verified before they are opened
+- Three.js via importmap; Leaflet without tile layers; Tailwind Play CDN no longer used
+- Marketplace renamed to `cbj1931`; eval menu check accepts the embedded html-to-image
+
+### Fixed
+- Number counters could show negative values on the first frames (skeleton, animations.md, 8 examples)
+- neuralchef-pitch: blank first slide (`classList.add('')`) and chart created before its canvas existed
+
 ## v0.3.0 — Eval Maturity
 
 ### Added

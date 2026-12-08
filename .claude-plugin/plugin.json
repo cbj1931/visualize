@@ -1,13 +1,13 @@
 {
   "name": "visualize",
   "description": "Create beautiful, self-contained HTML visualizations from any content or idea. Use for slide decks, dashboards, infographics, flowcharts, timelines, cheat sheets, posters, and more.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "author": {
     "name": "careerhackeralex",
     "email": "careerhackeralex@gmail.com"
   },
-  "homepage": "https://github.com/careerhackeralex/visualize",
-  "repository": "https://github.com/careerhackeralex/visualize",
+  "homepage": "https://github.com/cbj1931/visualize",
+  "repository": "https://github.com/cbj1931/visualize",
   "license": "MIT",
   "keywords": ["visualization", "html", "slides", "dashboard", "infographic", "design"]
 }

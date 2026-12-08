@@ -1,0 +1,31 @@
+{
+ "npm": {
+  "chart.js@4.4.7/dist/chart.umd.min.js": "2812cb8825fdc57469eb2f7bb055e9429244e599920511ee477e828499b632cb",
+  "d3@7.9.2/dist/d3.min.js": "912111098ea99503a6f4967361d2bbdc9dbf58cf9c678c8e27e5b02d1a07f0c1",
+  "html-to-image@1.11.11/dist/html-to-image.js": "0181b9a4ea3351540751b2e72b6baecb5c2297093fcb0bd2af94fc531cb0fbda",
+  "leaflet@1.9.4/dist/images/layers-2x.png": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf",
+  "leaflet@1.9.4/dist/images/layers.png": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6",
+  "leaflet@1.9.4/dist/images/marker-icon.png": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437",
+  "leaflet@1.9.4/dist/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+  "leaflet@1.9.4/dist/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+  "mermaid@11.17.2/dist/mermaid.min.js": "581ed7d74bd9048d0e3a91363927d72ef22942d7722546b27f7cc29e35390eb8",
+  "reveal.js@5.2.1/dist/reveal.css": "68f915a11ebf7203c0446576b7e952ff61c5dd02134a8a226ffaf62ed42136d2",
+  "reveal.js@5.2.1/dist/reveal.js": "46538b52db48724192f59bf46f5e851a18e302777c46f4a34c32709d010d6a29",
+  "reveal.js@5.2.1/dist/theme/black.css": "1f1344b2fb5d70cbc27dce84385ec279685575743e86ebdedf6451e1a2e47571",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-italic.eot": "ad4b0799608b5dc860cc3bd7ff4781f2d9e13144e48a2e3d9321ce57c5a12f2a",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-italic.ttf": "d13268affb2204223a1b6b8483afd989a0e2b20bff853eae05fe5d0d32de8ed9",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-italic.woff": "05d3615fdbe7d35c62d6a1308dc48e3985016b69e65926ed37b99fe7e6b297dc",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-regular.eot": "dce8869d25c3abcecb33a3486a3c70bb76aed17c21a74069ee83949b1d209c9b",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-regular.ttf": "c1865d89d798bc2119872b17774361c7406974b9568121a617007e02af344981",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-regular.woff": "d4eaa48ba450f4dd2d024ab5b0e895c73c81475718e5453fd1890254c16b7a57",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-semibold.eot": "ebb8918da92bae172dfe322a3947929b3df2330dccc6f13c7d8e8ed3815e1696",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-semibold.ttf": "a53e27232eff5f0bc1ba1c0af7e0759f0aaaf5c0636370b4c54f83c4652ba924",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-semibold.woff": "b0abd2736335424f9fd3eb27974a36d03783b3db141e0801dca7d3a635218b46",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.eot": "dfe0b47abfa0fdb0504d7be14015fa3f1cf9647b97ffd8b3bfcceb25c60f4fa6",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf": "e8ec22b619599ef4088c788ec410ea3e70481acc9ec43cc0a7fcd00da6441646",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.woff": "7225cacc06c2f360367c138daa4ce727c2a0d26e42875b1f9e802f181fdb81c5",
+  "reveal.js@5.2.1/dist/theme/fonts/source-sans-pro/source-sans-pro.css": "5292b4fb38f4e609bf20cd98b3e5c039dbd7271d1c9174302305fbaaf42035cc",
+  "three@0.170.0/build/three.module.min.js": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+  "three@0.170.0/examples/jsm/controls/OrbitControls.js": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e"
+ }
+}

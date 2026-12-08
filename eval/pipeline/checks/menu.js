@@ -155,9 +155,12 @@ export async function runChecks(page) {
   // 6. html-to-image CDN loaded
   try {
     var hasHtmlToImage = await page.evaluate(() => {
-      var scripts = document.querySelectorAll('script[src]');
+      // Accept the CDN tag of a draft or the copy embedded by skills/visualize/scripts/embed.py
+      if (typeof window.htmlToImage === 'object') return true;
+      var scripts = document.querySelectorAll('script[src], script[data-embedded]');
       for (var i = 0; i < scripts.length; i++) {
-        if (scripts[i].src.includes('html-to-image')) {
+        var origin = scripts[i].getAttribute('src') || scripts[i].getAttribute('data-embedded') || '';
+        if (origin.includes('html-to-image')) {
           return true;
         }
       }
@@ -168,8 +171,8 @@ export async function runChecks(page) {
       category: 'menu',
       passed: hasHtmlToImage,
       weight: 1,
-      message: 'html-to-image CDN script loaded',
-      details: hasHtmlToImage ? '' : 'No <script src="...html-to-image..."> found'
+      message: 'html-to-image script loaded (CDN or embedded)',
+      details: hasHtmlToImage ? '' : 'No html-to-image script (src or embedded) found'
     });
   } catch (e) {
     results.push({
@@ -177,7 +180,7 @@ export async function runChecks(page) {
       category: 'menu',
       passed: false,
       weight: 1,
-      message: 'html-to-image CDN script loaded',
+      message: 'html-to-image script loaded (CDN or embedded)',
       details: 'Error checking html-to-image script: ' + e.message
     });
   }

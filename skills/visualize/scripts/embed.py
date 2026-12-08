@@ -36,7 +36,8 @@ REGISTRY = "https://registry.npmjs.org"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 FONT_HOSTS = ("fonts.googleapis.com", "fonts.gstatic.com")
 CSP = ("<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; "
-       "script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:\">")
+       "script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; "
+       "form-action 'none'\">")  # default-src does not cover form submissions
 NAMESPACE_OK = re.compile(r"https?://www\.w3\.org/")
 
 CACHE.mkdir(parents=True, exist_ok=True)

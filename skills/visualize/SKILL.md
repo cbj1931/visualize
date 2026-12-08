@@ -11,7 +11,7 @@ description: >
 license: MIT
 metadata:
   author: careerhackeralex
-  version: 0.4.1
+  version: 0.4.2
   category: document-creation
   tags: [visualization, html, slides, dashboard, infographic]
 ---

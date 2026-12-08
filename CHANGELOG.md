@@ -3,6 +3,12 @@
 All notable changes to the Visualize plugin are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## v0.4.2 — Block form submissions
+
+### Fixed
+- The CSP added by `embed.py` now includes `form-action 'none'`. `default-src` does not cover form
+  submissions, so a script could still send page data by submitting a form to a remote URL.
+
 ## v0.4.1 — Offline delivery (fork: cbj1931/visualize)
 
 ### Added
